@@ -1,5 +1,5 @@
 {
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Windows toast notifications for WSL and scripts: buttons that run commands, progress bars, and a drop-in notify-send",
     "homepage": "https://github.com/gergodrazsdik/toastback",
     "license": "GPL-3.0-or-later",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gergodrazsdik/toastback/releases/download/v1.4.0/toastback-x86_64.zip",
-            "hash": "5deebc86218853c8e6396c368fcfef07417d581e725798536c9c7b063b4fd2a8"
+            "url": "https://github.com/gergodrazsdik/toastback/releases/download/v1.5.0/toastback-x86_64.zip",
+            "hash": "20881bc78187766cd3ff57b3a7ca48604835b0a4567de00801c5e6a52943dc3a"
         }
     },
     "bin": "toastback-cli.exe",
