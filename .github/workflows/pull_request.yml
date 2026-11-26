@@ -1,0 +1,32 @@
+name: Pull Requests
+
+# Scoop's checks for new or changed manifests: format, description and license, hashes, checkver and autoupdate,
+# with the results as a PR comment. `/verify` reruns them, for the owner and collaborators only: checkver can run a
+# manifest's PowerShell, so strangers can't trigger it on a fork's manifest.
+on:
+  pull_request:
+    types: [opened]
+  # runs in this repository's context: limited to read access plus PR comments, and to `/verify` from people with
+  # write access (the job's `if`)
+  issue_comment: # zizmor: ignore[dangerous-triggers]
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  pullRequestHandler:
+    name: Pull Request Handler
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/verify') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run Pull Request Handler
+        uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
